@@ -20,6 +20,10 @@ defaultContentLanguage = "de"
 defaultContentLanguageInSubdir = true
 enableRobotsTXT = true
 
+[security]
+# HTML content is trusted and rendered verbatim; only allow formats used by this site.
+allowContent = ['^text/html$', '^text/markdown$']
+
 ########################### Default parameters ##########################
 
 [params]
