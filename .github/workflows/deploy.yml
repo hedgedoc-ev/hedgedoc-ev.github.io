@@ -2,41 +2,100 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-only
 
-name: Deploy to github actions branch
+name: Build and deploy website
 
 on:
   push:
-    branches: [main]
+  schedule:
+    - cron: "0 3 * * *"
   workflow_dispatch:
+
+permissions: {}
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: Check out repo
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
           # renovate: datasource=github-releases depName=gohugoio/hugo versioning=semver
-          hugo-version: "0.129.0"
+          hugo-version: "0.172.3"
           extended: true
 
-      - name: Use Node.js 20
-        uses: actions/setup-node@v4
+      - name: Use Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
       - name: Run Hugo
-        run: hugo --minify
+        run: hugo -e production --minify
 
-      - name: Deploy to GitHub Pages Branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
+          path: ./public
+
+  check-links:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Check for broken links
+    steps:
+      - name: Download Pages artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages-artifact
+
+      - name: Extract site
+        run: |
+          mkdir -p public
+          tar -xf "$RUNNER_TEMP/pages-artifact/artifact.tar" -C public
+
+      - name: Check for broken links
+        # GitHub is excluded because we otherwise run into rate-limits and get many HTTP_429 link errors.
+        # Twitter (via our redirector) is excluded because they seem to block such checks, resulting in HTTP_400 errors.
+        # The demo returns HTTP 401 until visitors accept its terms of service.
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          token: ""
+          args: >-
+            --no-progress
+            --root-dir "$GITHUB_WORKSPACE/public"
+            --index-files index.html
+            --remap "^https://ev\.hedgedoc\.org/ file://$GITHUB_WORKSPACE/public/"
+            --exclude '^https://(?:docs\.)?github\.com(/|$)'
+            --exclude '^https://social\.hedgedoc\.org/twitter'
+            --exclude '^https://hackmd\.io(/|$)'
+            --exclude '^https://demo\.hedgedoc\.org/?$'
+            'public/**/*.html'
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
