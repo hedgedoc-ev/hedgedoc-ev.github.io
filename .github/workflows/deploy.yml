@@ -28,7 +28,8 @@ jobs:
         with:
           # renovate: datasource=github-releases depName=gohugoio/hugo versioning=semver
           hugo-version: "0.172.3"
-          extended: true
+          # renovate: datasource=github-releases depName=sass/dart-sass versioning=semver
+          dart-sass-version: "1.109.0"
 
       - name: Use Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
