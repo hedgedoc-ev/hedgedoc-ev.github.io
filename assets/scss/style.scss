@@ -94,3 +94,26 @@ $fa-font-path: '/fonts/forkawesome';
 .nav-link {
   font-weight: bold;
 }
+
+.association-home {
+  .section {
+    padding-block: clamp(3.5rem, 8vw, 6.25rem);
+  }
+
+  .section-intro {
+    max-width: 42rem;
+  }
+
+  .card {
+    border-radius: 1rem;
+  }
+
+  .bank-transfer-details {
+    flex-basis: 13rem;
+    min-width: 0;
+  }
+
+  [aria-current="page"] {
+    font-weight: $font-weight-bold;
+  }
+}

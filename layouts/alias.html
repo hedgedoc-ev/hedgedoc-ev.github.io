@@ -1,0 +1,30 @@
+{{- $languageRedirect := eq .Permalink ("de/" | absURL) -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+    <meta charset="utf-8">
+    <title>{{ site.Title }}</title>
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta name="robots" content="noindex,follow">
+    {{ if $languageRedirect }}
+    <script>
+        const root = new URL({{ "" | absURL }}).pathname;
+        const atRoot = location.pathname === root || location.pathname === root + "index.html";
+        const languages = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+        const preferred = languages
+            .map(language => language.toLowerCase().split("-")[0])
+            .find(language => language === "de" || language === "en");
+        location.replace(atRoot && preferred === "en" ? {{ "en/" | absURL }} : {{ .Permalink }});
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url={{ .Permalink }}"></noscript>
+    {{ else }}
+    <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+    {{ end }}
+</head>
+{{ if $languageRedirect }}
+<body>
+    <a href="{{ .Permalink }}" lang="de">Deutsch</a>
+    <a href="{{ "en/" | absURL }}" lang="en">English</a>
+</body>
+{{ end }}
+</html>

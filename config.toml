@@ -32,6 +32,12 @@ logo_width = "100px"
 logo_height = "25px"
 author = "HedgeDoc e.V."
 
+[params.bankTransfer]
+bankName = "Deutsche Skatbank (VR-Bank Altenburger Land eG)"
+accountHolder = "HedgeDoc e.V."
+iban = "DE67 8306 5408 0005 3374 29"
+bic = "GENODEF1SLR"
+
 [Languages.de.params]
 copyright = "Erstellt von den HedgeDoc-Entwicklern. Mit ![Liebe](/images/heart.svg)️ und [Hugo](https://gohugo.io/)."
 description = "Informationen über den HedgeDoc e.V."
