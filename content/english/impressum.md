@@ -10,13 +10,14 @@ Information according to German law §5 DDG
 
 HedgeDoc e.V.  
 Pulverstraße 1  
-44225 Dortmund
+44225 Dortmund  
+Germany
 
-Vereinsregister: VR 7845  
-Registergericht: Amtsgericht Dortmund  
-Vertreten durch: David Mehren, Erik Michelson & Yannick Bungers
+Register of Associations: VR 7845  
+Court of Registration: Amtsgericht Dortmund  
+Represented by: David Mehren, Erik Michelson & Yannick Bungers
 
 ## Contact
 
-Telefon: 015678198225  
-E-Mail: <datenschutz@hedgedoc.org>
+Phone: +49 15678 198225  
+Email: <vorstand@hedgedoc.org>

@@ -4,11 +4,10 @@ SPDX-FileCopyrightText: 2020 The HedgeDoc developers (see AUTHORS file)
 SPDX-License-Identifier: CC-BY-SA-4.0
 **/
 
-a:focus,
-.btn:focus,
-.btn:active:focus {
-  box-shadow: none;
-  outline: 0 none;
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 .section {

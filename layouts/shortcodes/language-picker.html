@@ -1,4 +1,7 @@
-<section class="bg-secondary">
-	<a href="/de/" title="Deutsch">Deutsch</a>
-	<a href="/en/" title="English">English</a>
-</section>
+<div class="bg-secondary">
+	<div class="container d-flex justify-content-end gap-3 py-3">
+		{{ range .Page.AllTranslations }}
+			<a class="link-dark" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}"{{ if eq .Language.Lang $.Page.Language.Lang }} aria-current="page"{{ end }}>{{ .Language.LanguageName }}</a>
+		{{ end }}
+	</div>
+</div>

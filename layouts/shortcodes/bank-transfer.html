@@ -1,0 +1,18 @@
+{{ with site.Params.bankTransfer }}
+<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+    <dl class="bank-transfer-details flex-grow-1 mb-0">
+        <dt>{{ $.Get "holderLabel" }}</dt>
+        <dd>{{ .accountHolder }}</dd>
+        <dt>Bank</dt>
+        <dd>{{ .bankName }}</dd>
+        <dt>IBAN</dt>
+        <dd class="font-monospace">{{ .iban }}</dd>
+        <dt>BIC</dt>
+        <dd class="font-monospace mb-0">{{ .bic }}</dd>
+    </dl>
+    <figure class="text-center mb-0">
+        <img src="{{ "images/sepa-qr.svg" | relURL }}" width="164" height="164" alt="{{ $.Get "qrAlt" }}">
+        <figcaption class="small">{{ $.Get "qrHint" }}</figcaption>
+    </figure>
+</div>
+{{ end }}
